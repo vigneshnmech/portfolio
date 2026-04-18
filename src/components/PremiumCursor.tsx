@@ -120,7 +120,7 @@ export default function PremiumCursor() {
         }}
       >
         <div
-          className={`rounded-full transition-all duration-300 ease-[0.65,0,0.35,1] ${
+          className={`rounded-full transition-all duration-300 ease-in-out ${
             isHovering
               ? 'w-1 h-1 bg-transparent' // disappear inner dot on hover
               : 'w-2 h-2 bg-neon-blue drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]'
@@ -141,7 +141,7 @@ export default function PremiumCursor() {
         }}
       >
         <div
-          className={`rounded-full transition-all duration-300 ease-[0.65,0,0.35,1] flex items-center justify-center ${
+          className={`rounded-full transition-all duration-300 ease-in-out flex items-center justify-center ${
             isHovering
               ? 'w-16 h-16 border-[1.5px] border-neon-blue/80 bg-neon-blue/10 backdrop-blur-[2px] shadow-[0_0_20px_rgba(0,240,255,0.3)]'
               : 'w-8 h-8 border border-neon-blue/50'

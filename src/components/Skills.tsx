@@ -32,7 +32,7 @@ export default function Skills() {
       y: 0,
       transition: {
         duration: 0.8,
-        ease: [0.65, 0, 0.35, 1],
+        ease: "easeInOut",
       },
     },
   };
@@ -43,7 +43,7 @@ export default function Skills() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}
+          transition={{ duration: 0.8, ease: "easeInOut" }}
           viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-24"
         >
@@ -54,7 +54,7 @@ export default function Skills() {
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.65, 0, 0.35, 1] }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" }}
             viewport={{ once: true }}
             className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
@@ -72,7 +72,7 @@ export default function Skills() {
               key={skill.name}
               variants={itemVariants}
               whileHover={{ y: -8, scale: 1.02 }}
-              transition={{ ease: [0.65, 0, 0.35, 1], duration: 0.4 }}
+              transition={{ ease: "easeInOut", duration: 0.4 }}
               className="group relative p-8 rounded-3xl bg-[var(--bg-tertiary)] border border-[var(--border)] hover:border-neon-blue/40 flex flex-col items-center justify-center gap-6 overflow-hidden card-hover shadow-lg"
             >
               {/* Subtle hover background gradient */}
@@ -103,7 +103,7 @@ export default function Skills() {
                     strokeLinecap="round"
                     initial={{ pathLength: 0 }}
                     whileInView={{ pathLength: skill.level / 100 }}
-                    transition={{ duration: 2, delay: 0.2 + index * 0.1, ease: [0.65, 0, 0.35, 1] }}
+                    transition={{ duration: 2, delay: 0.2 + index * 0.1, ease: "easeInOut" }}
                     viewport={{ once: true }}
                   />
                   <defs>

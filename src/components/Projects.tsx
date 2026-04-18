@@ -52,7 +52,7 @@ export default function Projects() {
       y: 0,
       transition: {
         duration: 0.8,
-        ease: [0.65, 0, 0.35, 1],
+        ease: "easeInOut",
       },
     },
   };
@@ -67,7 +67,7 @@ export default function Projects() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}
+          transition={{ duration: 0.8, ease: "easeInOut" }}
           viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-24"
         >
@@ -78,7 +78,7 @@ export default function Projects() {
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.65, 0, 0.35, 1] }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" }}
             viewport={{ once: true }}
             className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
@@ -101,7 +101,7 @@ export default function Projects() {
               <div className="absolute inset-0 overflow-hidden rounded-2xl">
                 <motion.div
                   className={`w-full h-full bg-gradient-to-br ${project.gradient} opacity-20`}
-                  transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }}
+                  transition={{ duration: 0.7, ease: "easeInOut" }}
                   style={{ scale: 1 }}
                   whileHover={{ scale: 1.15 }}
                 />
@@ -109,7 +109,7 @@ export default function Projects() {
                 {/* Large blurry icon as a background texture */}
                 <motion.div 
                   className="absolute -right-10 -bottom-10 text-[15rem] opacity-10 drop-shadow-2xl"
-                  transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }}
+                  transition={{ duration: 0.7, ease: "easeInOut" }}
                   whileHover={{ scale: 1.2, rotate: -5 }}
                 >
                   {project.icon}
@@ -124,7 +124,7 @@ export default function Projects() {
 
               {/* Content Box */}
               <div className="relative z-10 h-full flex flex-col justify-end p-8 md:p-10">
-                <div className="translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-[0.65,0,0.35,1]">
+                <div className="translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-in-out">
                   
                   {/* Floating Icon */}
                   <div className="w-16 h-16 rounded-full bg-[var(--bg-secondary)]/50 backdrop-blur-md border border-[var(--border)] flex items-center justify-center text-2xl mb-6 shadow-xl transform origin-bottom -translate-y-4 group-hover:translate-y-0 group-hover:scale-110 group-hover:border-neon-blue/50 transition-all duration-500">
@@ -136,7 +136,7 @@ export default function Projects() {
                   </h3>
                   
                   {/* Text Reveal Wrapper */}
-                  <div className="overflow-hidden mb-6 h-0 group-hover:h-[80px] transition-all duration-500 ease-[0.65,0,0.35,1]">
+                  <div className="overflow-hidden mb-6 h-0 group-hover:h-[80px] transition-all duration-500 ease-in-out">
                     <p className="text-[var(--text-secondary)] leading-relaxed md:text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
                       {project.description}
                     </p>

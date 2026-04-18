@@ -28,7 +28,7 @@ export default function About() {
       x: 0,
       transition: {
         duration: 0.8,
-        ease: [0.65, 0, 0.35, 1],
+        ease: "easeInOut",
       },
     },
   };
@@ -39,7 +39,7 @@ export default function About() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}
+          transition={{ duration: 0.8, ease: "easeInOut" }}
           viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-16"
         >
@@ -50,7 +50,7 @@ export default function About() {
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.65, 0, 0.35, 1] }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" }}
             viewport={{ once: true }}
             className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
@@ -78,7 +78,7 @@ export default function About() {
           <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6, ease: [0.65, 0, 0.35, 1] }}
+            transition={{ duration: 0.8, delay: 0.6, ease: "easeInOut" }}
             viewport={{ once: true }}
             className="p-10 rounded-2xl bg-[var(--bg-tertiary)] border border-[var(--border)] hover:border-neon-blue/50 transition-all duration-300 card-hover shadow-xl relative overflow-hidden"
           >

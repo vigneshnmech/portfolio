@@ -20,7 +20,7 @@ export default function ThemeToggle() {
           rotate: isDark ? 0 : 180,
           scale: isDark ? 1 : 0
         }}
-        transition={{ duration: 0.5, ease: [0.65, 0, 0.35, 1] }}
+        transition={{ duration: 0.5, ease: "easeInOut" }}
         className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-r from-neon-blue/10 to-neon-purple/10"
       />
       
