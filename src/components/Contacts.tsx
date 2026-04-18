@@ -16,161 +16,232 @@ export default function Contacts() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission (e.g., send email or use a service)
     alert('Thank you for your message! I will get back to you soon.');
     setFormData({ name: '', email: '', message: '' });
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+  };
+
+  const contactInfo = [
+    {
+      icon: '✉️',
+      label: 'Email',
+      value: 'vignesh.n@example.com',
+      href: 'mailto:vignesh.n@example.com',
+    },
+    {
+      icon: '📱',
+      label: 'Phone',
+      value: '+91 98765 43210',
+      href: 'tel:+919876543210',
+    },
+    {
+      icon: '📍',
+      label: 'Location',
+      value: 'Coimbatore, Tamil Nadu, India',
+      href: '#',
+    },
+  ];
+
   return (
-    <section id="contacts" className="py-32 bg-gray-900">
+    <section id="contacts" className="py-32 bg-[var(--bg-secondary)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <h2 className="text-5xl font-bold text-white mb-6">Contact</h2>
-          <div className="w-24 h-1 bg-neon-blue mx-auto"></div>
-        </motion.div>
-        <div className="max-w-4xl mx-auto">
+          <h2 className="text-5xl md:text-6xl font-bold text-[var(--text-primary)] mb-6">
+            Get In Touch
+          </h2>
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ width: 0 }}
+            whileInView={{ width: '100px' }}
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="h-1 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
+          />
+          <p className="text-[var(--text-secondary)] mt-6 text-lg max-w-2xl mx-auto">
+            Have a project in mind? Let's collaborate and create something amazing together.
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-5 gap-8 mb-16">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-100px' }}
+            className="md:col-span-2 space-y-6"
           >
-            <p className="text-xl text-gray-300 leading-relaxed">
-              Ready to collaborate on innovative engineering projects?
-            </p>
+            {contactInfo.map((info, idx) => (
+              <motion.a
+                key={info.label}
+                href={info.href}
+                variants={itemVariants}
+                whileHover={{ x: 10 }}
+                className="block p-6 rounded-lg bg-[var(--bg-primary)] border border-[var(--border)] hover:border-neon-blue/50 transition-all duration-300 group"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="text-3xl group-hover:scale-110 transition-transform">{info.icon}</span>
+                  <div>
+                    <h4 className="text-lg font-semibold text-[var(--text-primary)] mb-1">
+                      {info.label}
+                    </h4>
+                    <p className="text-[var(--text-secondary)] group-hover:text-neon-blue transition-colors">
+                      {info.value}
+                    </p>
+                  </div>
+                </div>
+              </motion.a>
+            ))}
+
+            <motion.div
+              variants={itemVariants}
+              className="pt-4"
+            >
+              <h4 className="text-lg font-semibold text-[var(--text-primary)] mb-4">Follow Me</h4>
+              <div className="flex gap-4">
+                {[
+                  { icon: '💼', label: 'LinkedIn', href: '#' },
+                  { icon: '🐙', label: 'GitHub', href: '#' },
+                  { icon: '𝕏', label: 'Twitter', href: '#' },
+                ].map((social) => (
+                  <motion.a
+                    key={social.label}
+                    href={social.href}
+                    whileHover={{ scale: 1.2, rotate: 10 }}
+                    whileTap={{ scale: 0.9 }}
+                    className="w-12 h-12 bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 rounded-full flex items-center justify-center text-xl hover:border border-neon-blue/50 transition-all"
+                  >
+                    {social.icon}
+                  </motion.a>
+                ))}
+              </div>
+            </motion.div>
           </motion.div>
-          <div className="grid md:grid-cols-2 gap-12">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              viewport={{ once: true }}
+
+          {/* Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true }}
+            className="md:col-span-3"
+          >
+            <form
+              onSubmit={handleSubmit}
+              className="p-8 rounded-lg bg-[var(--bg-primary)] border border-[var(--border)] hover:border-neon-blue/50 transition-colors duration-300"
             >
-              <h3 className="text-2xl font-semibold text-white mb-6">Get In Touch</h3>
               <div className="space-y-6">
-                <div className="flex items-center">
-                  <div className="w-12 h-12 bg-neon-blue/20 rounded-full flex items-center justify-center mr-4">
-                    <svg className="w-6 h-6 text-neon-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="text-white font-medium">Email</p>
-                    <p className="text-gray-400">vignesh.n@example.com</p>
-                  </div>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-12 h-12 bg-neon-purple/20 rounded-full flex items-center justify-center mr-4">
-                    <svg className="w-6 h-6 text-neon-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="text-white font-medium">Phone</p>
-                    <p className="text-gray-400">+91 98765 43210</p>
-                  </div>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-12 h-12 bg-neon-blue/20 rounded-full flex items-center justify-center mr-4">
-                    <svg className="w-6 h-6 text-neon-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="text-white font-medium">Location</p>
-                    <p className="text-gray-400">Coimbatore, Tamil Nadu, India</p>
-                  </div>
-                </div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  transition={{ delay: 0.4 }}
+                  viewport={{ once: true }}
+                >
+                  <label className="block text-sm font-semibold text-[var(--text-primary)] mb-2">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    placeholder="John Doe"
+                    className="w-full px-4 py-3 bg-[var(--bg-secondary)] border border-[var(--border)] rounded-lg focus:outline-none focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 text-[var(--text-primary)] placeholder-[var(--text-tertiary)] transition-all"
+                  />
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                  viewport={{ once: true }}
+                >
+                  <label className="block text-sm font-semibold text-[var(--text-primary)] mb-2">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    placeholder="john@example.com"
+                    className="w-full px-4 py-3 bg-[var(--bg-secondary)] border border-[var(--border)] rounded-lg focus:outline-none focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 text-[var(--text-primary)] placeholder-[var(--text-tertiary)] transition-all"
+                  />
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  transition={{ delay: 0.6 }}
+                  viewport={{ once: true }}
+                >
+                  <label className="block text-sm font-semibold text-[var(--text-primary)] mb-2">
+                    Message
+                  </label>
+                  <textarea
+                    name="message"
+                    rows={4}
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                    placeholder="Tell me about your project..."
+                    className="w-full px-4 py-3 bg-[var(--bg-secondary)] border border-[var(--border)] rounded-lg focus:outline-none focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 text-[var(--text-primary)] placeholder-[var(--text-tertiary)] resize-none transition-all"
+                  />
+                </motion.div>
+
+                <motion.button
+                  whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(0, 212, 255, 0.3)' }}
+                  whileTap={{ scale: 0.98 }}
+                  type="submit"
+                  className="w-full py-3 px-6 rounded-lg font-semibold bg-gradient-to-r from-neon-blue to-neon-purple text-white hover:shadow-lg transition-all duration-300"
+                >
+                  Send Message
+                </motion.button>
               </div>
-              <div className="mt-8">
-                <h4 className="text-lg font-semibold text-white mb-4">Follow Me</h4>
-                <div className="flex space-x-4">
-                  <motion.a
-                    whileHover={{ scale: 1.1 }}
-                    href="#"
-                    className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-neon-blue/20 transition-colors"
-                  >
-                    <span className="text-white text-sm">Li</span>
-                  </motion.a>
-                  <motion.a
-                    whileHover={{ scale: 1.1 }}
-                    href="#"
-                    className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-neon-purple/20 transition-colors"
-                  >
-                    <span className="text-white text-sm">Gh</span>
-                  </motion.a>
-                </div>
-              </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <form onSubmit={handleSubmit} className="bg-black p-8 rounded-lg border border-gray-800">
-                <h3 className="text-2xl font-semibold text-white mb-6">Send a Message</h3>
-                <div className="space-y-4">
-                  <div>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      placeholder="Your Name"
-                      className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:outline-none focus:border-neon-blue text-white placeholder-gray-500"
-                    />
-                  </div>
-                  <div>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      placeholder="Your Email"
-                      className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:outline-none focus:border-neon-blue text-white placeholder-gray-500"
-                    />
-                  </div>
-                  <div>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={4}
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      placeholder="Your Message"
-                      className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:outline-none focus:border-neon-blue text-white placeholder-gray-500 resize-none"
-                    ></textarea>
-                  </div>
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    type="submit"
-                    className="w-full bg-gradient-to-r from-neon-blue to-neon-purple text-black py-3 px-6 rounded-lg font-semibold hover:shadow-lg transition-all"
-                    style={{
-                      boxShadow: '0 0 20px rgba(0, 212, 255, 0.3)'
-                    }}
-                  >
-                    Send Message
-                  </motion.button>
-                </div>
-              </form>
-            </motion.div>
-          </div>
+            </form>
+          </motion.div>
         </div>
+
+        {/* Footer */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+          viewport={{ once: true }}
+          className="text-center pt-8 border-t border-[var(--border)]"
+        >
+          <p className="text-[var(--text-tertiary)]">
+            © 2024 Vignesh. All rights reserved.
+          </p>
+        </motion.div>
       </div>
     </section>
   );

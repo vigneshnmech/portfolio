@@ -1,19 +1,42 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 @import "tailwindcss";
 
-:root {
-  --background: #000000;
-  --foreground: #ffffff;
+/* Dark Mode (default) */
+:root,
+html[data-theme='dark'] {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #1a1a1a;
+  --bg-tertiary: #2d2d2d;
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --text-tertiary: #a0a0a0;
+  --border: #3a3a3a;
   --neon-blue: #00d4ff;
   --neon-purple: #9d4edd;
+  --neon-pink: #ff006e;
+  --accent: #00d4ff;
+}
+
+/* Light Mode */
+html[data-theme='light'] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f8f8;
+  --bg-tertiary: #efefef;
+  --text-primary: #1a1a1a;
+  --text-secondary: #404040;
+  --text-tertiary: #707070;
+  --border: #e0e0e0;
+  --neon-blue: #0066cc;
+  --neon-purple: #7c3aed;
+  --neon-pink: #ec4899;
+  --accent: #0066cc;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --color-neon-blue: var(--neon-blue);
   --color-neon-purple: var(--neon-purple);
+  --color-neon-pink: var(--neon-pink);
   --font-sans: 'Inter', sans-serif;
 }
 
@@ -21,13 +44,41 @@
   cursor: none;
 }
 
-html {
-  background: #000000;
-  color: #ffffff;
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  scroll-behavior: auto;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Smooth transitions for theme switch */
+* {
+  @apply transition-colors duration-300;
+}
+
+/* Selection styling */
+::selection {
+  background: var(--neon-blue);
+  color: var(--bg-primary);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neon-blue);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-purple);
 }

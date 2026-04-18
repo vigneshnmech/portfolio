@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Cursor from "@/components/Cursor";
+import PremiumCursor from "@/components/PremiumCursor";
 import SmoothScroll from "@/components/SmoothScroll";
+import { ThemeProvider } from "@/context/ThemeContext";
 
 export const metadata: Metadata = {
   title: "Vignesh - Mechanical Engineering Portfolio",
@@ -14,12 +15,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-black text-white">
-        <SmoothScroll>
-          {children}
-        </SmoothScroll>
-        <Cursor />
+    <html lang="en" className="h-full antialiased" data-theme="dark">
+      <body className="min-h-full flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+        <ThemeProvider>
+          <SmoothScroll>
+            {children}
+          </SmoothScroll>
+          <PremiumCursor />
+        </ThemeProvider>
       </body>
     </html>
   );
