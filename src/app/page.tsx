@@ -1,3 +1,5 @@
+'use client';
+
 import Header from '@/components/Header';
 import Profile from '@/components/Profile';
 import About from '@/components/About';

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import PremiumCursor from "@/components/PremiumCursor";
-import SmoothScroll from "@/components/SmoothScroll";
-import { ThemeProvider } from "@/context/ThemeContext";
+import LayoutClient from "@/components/LayoutClient";
 
 export const metadata: Metadata = {
   title: "Vignesh - Mechanical Engineering Portfolio",
@@ -17,12 +15,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased" data-theme="dark">
       <body className="min-h-full flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
-        <ThemeProvider>
-          <SmoothScroll>
-            {children}
-          </SmoothScroll>
-          <PremiumCursor />
-        </ThemeProvider>
+        <LayoutClient>
+          {children}
+        </LayoutClient>
       </body>
     </html>
   );

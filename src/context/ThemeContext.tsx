@@ -33,8 +33,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const toggleTheme = () => setIsDark(!isDark);
 
-  if (!mounted) return children;
-
+  // Always provide context, even before mounted
   return (
     <ThemeContext.Provider value={{ isDark, toggleTheme }}>
       {children}
