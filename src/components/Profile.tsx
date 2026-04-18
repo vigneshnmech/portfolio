@@ -1,8 +1,24 @@
 'use client';
 
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
+
+const roles = [
+  "Mechanical Engineer",
+  "Problem Solver",
+  "Innovation Driver",
+  "Future Builder",
+  "Creative Thinker"
+];
+
+const institutions = [
+  "BANNARI AMMAN INSTITUTE OF TECHNOLOGY",
+  "Mechanical Engineering Student",
+  "3rd Year Undergraduate",
+  "Engineering Excellence",
+  "Innovation Hub"
+];
 
 export default function Profile() {
   const ref = useRef<HTMLDivElement>(null);
@@ -14,6 +30,36 @@ export default function Profile() {
   const y = useTransform(scrollYProgress, [0, 1], [0, -300]);
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.5], [1, 1.1]);
+
+  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+  const [currentInstitutionIndex, setCurrentInstitutionIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  // Cycle through roles every 3 seconds
+  useEffect(() => {
+    const roleInterval = setInterval(() => {
+      setIsAnimating(true);
+      setTimeout(() => {
+        setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
+        setIsAnimating(false);
+      }, 300);
+    }, 3000);
+
+    return () => clearInterval(roleInterval);
+  }, []);
+
+  // Cycle through institutions every 4 seconds (offset from roles)
+  useEffect(() => {
+    const institutionInterval = setInterval(() => {
+      setIsAnimating(true);
+      setTimeout(() => {
+        setCurrentInstitutionIndex((prev) => (prev + 1) % institutions.length);
+        setIsAnimating(false);
+      }, 300);
+    }, 4000);
+
+    return () => clearInterval(institutionInterval);
+  }, []);
 
   return (
     <section ref={ref} id="profile" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
@@ -70,12 +116,63 @@ export default function Profile() {
           transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="space-y-3 mb-8"
         >
-          <p className="text-xl md:text-2xl font-semibold text-[var(--text-secondary)]">
-            Mechanical Engineer & Problem Solver
-          </p>
-          <p className="text-sm md:text-lg text-[var(--text-tertiary)] tracking-wider">
-            BANNARI AMMAN INSTITUTE OF TECHNOLOGY
-          </p>
+          {/* Dynamic Role Title */}
+          <div className="relative h-8 md:h-10 overflow-hidden">
+            <motion.p
+              key={`role-${currentRoleIndex}`}
+              initial={{ y: 40, opacity: 0, rotateX: -90 }}
+              animate={{
+                y: isAnimating ? -40 : 0,
+                opacity: isAnimating ? 0 : 1,
+                rotateX: isAnimating ? 90 : 0
+              }}
+              exit={{
+                y: -40,
+                opacity: 0,
+                rotateX: -90
+              }}
+              transition={{
+                duration: 0.6,
+                ease: [0.22, 1, 0.36, 1],
+                type: "tween"
+              }}
+              className="absolute inset-0 text-xl md:text-2xl font-semibold text-[var(--text-secondary)] flex items-center justify-center"
+              style={{
+                background: 'linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              {roles[currentRoleIndex]}
+            </motion.p>
+          </div>
+
+          {/* Dynamic Institution Title */}
+          <div className="relative h-6 md:h-8 overflow-hidden">
+            <motion.p
+              key={`institution-${currentInstitutionIndex}`}
+              initial={{ y: 30, opacity: 0, scale: 0.8 }}
+              animate={{
+                y: isAnimating ? -30 : 0,
+                opacity: isAnimating ? 0 : 1,
+                scale: isAnimating ? 0.8 : 1
+              }}
+              exit={{
+                y: -30,
+                opacity: 0,
+                scale: 0.8
+              }}
+              transition={{
+                duration: 0.5,
+                ease: [0.22, 1, 0.36, 1],
+                delay: 0.1
+              }}
+              className="absolute inset-0 text-sm md:text-lg text-[var(--text-tertiary)] tracking-wider flex items-center justify-center"
+            >
+              {institutions[currentInstitutionIndex]}
+            </motion.p>
+          </div>
         </motion.div>
 
         {/* Description */}
