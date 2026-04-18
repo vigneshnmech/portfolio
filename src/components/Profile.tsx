@@ -68,7 +68,7 @@ export default function Profile() {
         style={{ y, scale }}
         initial={{ scale: 1.1, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.5, ease: "easeInOut" }}
+        transition={{ duration: 1.5, ease: "easeInOut" as const }}
         className="absolute inset-0 w-full h-full"
       >
         <Image
@@ -96,7 +96,7 @@ export default function Profile() {
         <motion.div
           initial={{ opacity: 0, y: 50, filter: 'blur(10px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 1, delay: 0.2, ease: "easeInOut" }}
+          transition={{ duration: 1, delay: 0.2, ease: "easeInOut" as const }}
         >
           <motion.h1
             className="text-[12vw] md:text-[8rem] lg:text-[10rem] font-black mb-2 leading-none tracking-tighter"
@@ -116,7 +116,7 @@ export default function Profile() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4, ease: "easeInOut" }}
+          transition={{ duration: 1, delay: 0.4, ease: "easeInOut" as const }}
           className="space-y-4 mb-10 w-full max-w-3xl"
         >
           <div className="relative h-10 md:h-14 overflow-hidden flex justify-center">
@@ -131,7 +131,7 @@ export default function Profile() {
               exit={{ y: -50, opacity: 0, rotateX: 60 }}
               transition={{
                 duration: 0.8,
-                ease: "easeInOut",
+                ease: "easeInOut" as const,
               }}
               className="absolute text-2xl md:text-4xl font-bold tracking-tight"
               style={{
@@ -155,7 +155,7 @@ export default function Profile() {
               }}
               transition={{
                 duration: 0.6,
-                ease: "easeInOut",
+                ease: "easeInOut" as const,
                 delay: 0.1
               }}
               className="absolute text-sm md:text-lg text-[var(--text-tertiary)] tracking-[0.2em] uppercase font-medium"
@@ -169,7 +169,7 @@ export default function Profile() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.6, ease: "easeInOut" }}
+          transition={{ duration: 1, delay: 0.6, ease: "easeInOut" as const }}
           className="text-base md:text-xl text-[var(--text-secondary)] mb-12 max-w-2xl mx-auto leading-relaxed font-light"
         >
           Passionate about innovation and excellence. Building amazing solutions through mechanical engineering and creative problem-solving.
@@ -179,7 +179,7 @@ export default function Profile() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.8, ease: "easeInOut" }}
+          transition={{ duration: 1, delay: 0.8, ease: "easeInOut" as const }}
           className="flex flex-col sm:flex-row gap-6 justify-center items-center"
         >
           <motion.a
@@ -222,7 +222,7 @@ export default function Profile() {
         >
           <motion.div
             animate={{ y: [0, 16, 0], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" as const }}
             className="w-1 h-2 bg-neon-blue rounded-full"
           />
         </motion.div>

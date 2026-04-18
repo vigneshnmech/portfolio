@@ -9,7 +9,7 @@ export default function Header() {
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.8, ease: "easeInOut" }}
+      transition={{ duration: 0.8, ease: "easeInOut" as const }}
       className="fixed top-0 w-full bg-[var(--bg-primary)]/80 backdrop-blur-xl z-50 border-b border-[var(--border)] shadow-sm"
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

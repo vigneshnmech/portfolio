@@ -38,7 +38,7 @@ export default function Contacts() {
       y: 0,
       transition: {
         duration: 0.8,
-        ease: "easeInOut",
+        ease: "easeInOut" as const,
       },
     },
   };
@@ -71,7 +71,7 @@ export default function Contacts() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
+          transition={{ duration: 0.8, ease: "easeInOut" as const }}
           viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-20"
         >
@@ -82,7 +82,7 @@ export default function Contacts() {
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" as const }}
             viewport={{ once: true }}
             className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
@@ -150,7 +150,7 @@ export default function Contacts() {
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "easeInOut" }}
+            transition={{ duration: 0.8, delay: 0.3, ease: "easeInOut" as const }}
             viewport={{ once: true, margin: '-100px' }}
             className="md:col-span-3"
           >

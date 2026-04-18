@@ -52,7 +52,7 @@ export default function Projects() {
       y: 0,
       transition: {
         duration: 0.8,
-        ease: "easeInOut",
+        ease: "easeInOut" as const,
       },
     },
   };
@@ -67,7 +67,7 @@ export default function Projects() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
+          transition={{ duration: 0.8, ease: "easeInOut" as const }}
           viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-24"
         >
@@ -78,7 +78,7 @@ export default function Projects() {
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" as const }}
             viewport={{ once: true }}
             className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
@@ -101,7 +101,7 @@ export default function Projects() {
               <div className="absolute inset-0 overflow-hidden rounded-2xl">
                 <motion.div
                   className={`w-full h-full bg-gradient-to-br ${project.gradient} opacity-20`}
-                  transition={{ duration: 0.7, ease: "easeInOut" }}
+                  transition={{ duration: 0.7, ease: "easeInOut" as const }}
                   style={{ scale: 1 }}
                   whileHover={{ scale: 1.15 }}
                 />
@@ -109,7 +109,7 @@ export default function Projects() {
                 {/* Large blurry icon as a background texture */}
                 <motion.div 
                   className="absolute -right-10 -bottom-10 text-[15rem] opacity-10 drop-shadow-2xl"
-                  transition={{ duration: 0.7, ease: "easeInOut" }}
+                  transition={{ duration: 0.7, ease: "easeInOut" as const }}
                   whileHover={{ scale: 1.2, rotate: -5 }}
                 >
                   {project.icon}
