@@ -27,52 +27,80 @@ const internships = [
 
 export default function Internships() {
   return (
-    <section id="internships" className="py-20 bg-white">
+    <section id="internships" className="py-32 bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Internship Experience</h2>
-          <div className="w-24 h-1 bg-blue-600 mx-auto"></div>
+          <h2 className="text-5xl font-bold text-white mb-6">Experience</h2>
+          <div className="w-24 h-1 bg-neon-blue mx-auto"></div>
         </motion.div>
-        <div className="space-y-8">
-          {internships.map((internship, index) => (
-            <motion.div
-              key={internship.company}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
-              viewport={{ once: true }}
-              className="bg-gray-50 p-8 rounded-lg shadow-md"
-            >
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                <div>
-                  <h3 className="text-2xl font-semibold text-gray-900">{internship.position}</h3>
-                  <p className="text-lg text-blue-600 font-medium">{internship.company}</p>
+        <div className="relative">
+          <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-neon-blue to-neon-purple"></div>
+          <div className="space-y-16">
+            {internships.map((internship, index) => (
+              <motion.div
+                key={internship.company}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, delay: index * 0.3 }}
+                viewport={{ once: true }}
+                className={`relative flex items-center ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}
+              >
+                <div className={`w-full md:w-1/2 ${index % 2 === 0 ? 'pr-8 md:pr-16' : 'pl-8 md:pl-16'}`}>
+                  <motion.div
+                    whileHover={{ scale: 1.02 }}
+                    className="bg-gray-900 p-8 rounded-lg border border-gray-800 shadow-xl"
+                  >
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <h3 className="text-2xl font-bold text-white">{internship.position}</h3>
+                        <p className="text-neon-blue font-semibold">{internship.company}</p>
+                      </div>
+                      <span className="text-sm text-gray-400 bg-gray-800 px-3 py-1 rounded-full">
+                        {internship.duration}
+                      </span>
+                    </div>
+                    <p className="text-gray-300 mb-4 leading-relaxed">
+                      {internship.description}
+                    </p>
+                    <div>
+                      <h4 className="text-lg font-semibold text-white mb-3">Key Achievements:</h4>
+                      <ul className="space-y-2">
+                        {internship.achievements.map((achievement, i) => (
+                          <motion.li
+                            key={i}
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.5, delay: i * 0.1 }}
+                            viewport={{ once: true }}
+                            className="flex items-center text-gray-300"
+                          >
+                            <span className="w-2 h-2 bg-neon-blue rounded-full mr-3 flex-shrink-0"></span>
+                            {achievement}
+                          </motion.li>
+                        ))}
+                      </ul>
+                    </div>
+                  </motion.div>
                 </div>
-                <div className="mt-2 md:mt-0">
-                  <span className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
-                    {internship.duration}
-                  </span>
-                </div>
-              </div>
-              <p className="text-gray-600 mb-4 leading-relaxed">
-                {internship.description}
-              </p>
-              <div>
-                <h4 className="text-lg font-semibold text-gray-900 mb-3">Key Achievements:</h4>
-                <ul className="list-disc list-inside space-y-1 text-gray-600">
-                  {internship.achievements.map((achievement, i) => (
-                    <li key={i}>{achievement}</li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          ))}
+                <motion.div
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  transition={{ duration: 0.5, delay: index * 0.3 + 0.2 }}
+                  viewport={{ once: true }}
+                  className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-neon-blue rounded-full border-4 border-black z-10"
+                  style={{
+                    boxShadow: '0 0 20px rgba(0, 212, 255, 0.5)'
+                  }}
+                />
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

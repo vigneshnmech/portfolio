@@ -1,66 +1,51 @@
 import { motion } from 'framer-motion';
 
+const aboutLines = [
+  "Passionate Mechanical Engineering student",
+  "Driven by innovation and problem-solving",
+  "Transforming ideas into reality",
+  "Building the future, one project at a time"
+];
+
 export default function About() {
   return (
-    <section id="about" className="py-20 bg-gray-50">
+    <section id="about" className="py-32 bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">About Me</h2>
-          <div className="w-24 h-1 bg-blue-600 mx-auto"></div>
+          <h2 className="text-5xl font-bold text-white mb-6">About</h2>
+          <div className="w-24 h-1 bg-neon-blue mx-auto"></div>
         </motion.div>
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="max-w-4xl mx-auto">
+          <div className="space-y-8">
+            {aboutLines.map((line, index) => (
+              <motion.p
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+                viewport={{ once: true }}
+                className="text-xl md:text-2xl text-gray-300 leading-relaxed text-center"
+              >
+                {line}
+              </motion.p>
+            ))}
+          </div>
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
             viewport={{ once: true }}
+            className="mt-16 text-center"
           >
-            <h3 className="text-2xl font-semibold text-gray-900 mb-4">Passionate Mechanical Engineer</h3>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              I am a dedicated 3rd-year Mechanical Engineering student at Bannari Amman Institute of Technology,
-              passionate about innovation and problem-solving in the field of engineering.
+            <p className="text-lg text-gray-400">
+              Currently pursuing my 3rd year at Bannari Amman Institute of Technology
             </p>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              With a strong foundation in mechanical principles and hands-on experience through various projects
-              and internships, I strive to apply theoretical knowledge to real-world applications.
-            </p>
-            <p className="text-gray-600 leading-relaxed">
-              My goal is to contribute to the advancement of technology while continuously learning and growing
-              in this dynamic field.
-            </p>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            viewport={{ once: true }}
-            className="bg-white p-8 rounded-lg shadow-lg"
-          >
-            <h4 className="text-xl font-semibold text-gray-900 mb-4">Quick Facts</h4>
-            <ul className="space-y-3">
-              <li className="flex items-center">
-                <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
-                <span className="text-gray-600">3rd Year Mechanical Engineering Student</span>
-              </li>
-              <li className="flex items-center">
-                <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
-                <span className="text-gray-600">Bannari Amman Institute of Technology</span>
-              </li>
-              <li className="flex items-center">
-                <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
-                <span className="text-gray-600">Passionate about Innovation</span>
-              </li>
-              <li className="flex items-center">
-                <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
-                <span className="text-gray-600">Hands-on Project Experience</span>
-              </li>
-            </ul>
           </motion.div>
         </div>
       </div>
