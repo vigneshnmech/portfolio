@@ -40,36 +40,37 @@ export default function Internships() {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, x: -50 },
+    hidden: { opacity: 0, x: -30 },
     visible: {
       opacity: 1,
       x: 0,
       transition: {
-        duration: 0.6,
-        ease: [0.22, 1, 0.36, 1],
+        duration: 0.8,
+        ease: [0.65, 0, 0.35, 1],
       },
     },
   };
 
   return (
     <section id="internships" className="py-32 bg-[var(--bg-primary)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
+          transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}
+          viewport={{ once: true, margin: '-100px' }}
+          className="text-center mb-24"
         >
-          <h2 className="text-5xl md:text-6xl font-bold text-[var(--text-primary)] mb-6">
+          <span className="text-neon-pink font-semibold tracking-wider uppercase text-sm mb-4 block">Journey</span>
+          <h2 className="text-5xl md:text-7xl font-bold text-[var(--text-primary)] mb-6 tracking-tight">
             Experience
           </h2>
           <motion.div
             initial={{ width: 0 }}
-            whileInView={{ width: '100px' }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            whileInView={{ width: '80px' }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.65, 0, 0.35, 1] }}
             viewport={{ once: true }}
-            className="h-1 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
+            className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
         </motion.div>
 
@@ -102,8 +103,9 @@ export default function Internships() {
               >
                 <div className={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pr-16 pr-4' : 'md:pl-16 pl-4'}`}>
                   <motion.div
-                    whileHover={{ y: -5, boxShadow: '0 20px 40px rgba(0, 212, 255, 0.1)' }}
-                    className="bg-[var(--bg-secondary)] p-8 rounded-lg border border-[var(--border)] hover:border-neon-blue/50 transition-all duration-300 shadow-lg"
+                    whileHover={{ y: -5, boxShadow: '0 20px 40px rgba(0, 212, 255, 0.05)' }}
+                    transition={{ ease: [0.65, 0, 0.35, 1] }}
+                    className="bg-[var(--bg-tertiary)] p-8 rounded-2xl border border-[var(--border)] hover:border-neon-blue/40 transition-colors duration-500 shadow-xl card-hover"
                   >
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
                       <div>

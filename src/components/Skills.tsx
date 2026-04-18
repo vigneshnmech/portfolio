@@ -26,13 +26,13 @@ export default function Skills() {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
-        ease: [0.22, 1, 0.36, 1],
+        duration: 0.8,
+        ease: [0.65, 0, 0.35, 1],
       },
     },
   };
@@ -41,21 +41,22 @@ export default function Skills() {
     <section id="skills" className="py-32 bg-[var(--bg-primary)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
+          transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}
+          viewport={{ once: true, margin: '-100px' }}
+          className="text-center mb-24"
         >
-          <h2 className="text-5xl md:text-6xl font-bold text-[var(--text-primary)] mb-6">
+          <span className="text-neon-purple font-semibold tracking-wider uppercase text-sm mb-4 block">Proficiency</span>
+          <h2 className="text-5xl md:text-7xl font-bold text-[var(--text-primary)] mb-6 tracking-tight">
             Skills & Expertise
           </h2>
           <motion.div
             initial={{ width: 0 }}
-            whileInView={{ width: '100px' }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            whileInView={{ width: '80px' }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.65, 0, 0.35, 1] }}
             viewport={{ once: true }}
-            className="h-1 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
+            className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
         </motion.div>
 
@@ -64,40 +65,46 @@ export default function Skills() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
-          className="grid md:grid-cols-4 gap-6 lg:gap-8"
+          className="grid sm:grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8"
         >
           {skills.map((skill, index) => (
             <motion.div
               key={skill.name}
               variants={itemVariants}
-              whileHover={{ y: -10 }}
-              className="group relative"
+              whileHover={{ y: -8, scale: 1.02 }}
+              transition={{ ease: [0.65, 0, 0.35, 1], duration: 0.4 }}
+              className="group relative p-8 rounded-3xl bg-[var(--bg-tertiary)] border border-[var(--border)] hover:border-neon-blue/40 flex flex-col items-center justify-center gap-6 overflow-hidden card-hover shadow-lg"
             >
-              <div className="relative h-40 flex items-center justify-center mb-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border)] hover:border-neon-blue/50 transition-all duration-300">
-                <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 120 120">
+              {/* Subtle hover background gradient */}
+              <div className="absolute inset-0 bg-gradient-to-br from-neon-blue/5 to-neon-purple/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+              <div className="relative w-32 h-32 flex items-center justify-center">
+                {/* Volumetric glow that fixes the SVG clipping issue */}
+                <div className="absolute inset-0 bg-neon-blue/20 rounded-full blur-2xl opacity-0 group-hover:opacity-80 transition-opacity duration-500 scale-110" />
+
+                <svg className="relative w-full h-full transform -rotate-90 overflow-visible z-10" viewBox="0 0 120 120">
+                  {/* Background track */}
                   <circle
                     cx="60"
                     cy="60"
-                    r="50"
+                    r="52"
                     stroke="var(--border)"
-                    strokeWidth="6"
+                    strokeWidth="4"
                     fill="none"
                   />
+                  {/* Progress ring */}
                   <motion.circle
                     cx="60"
                     cy="60"
-                    r="50"
+                    r="52"
                     stroke="url(#skillGradient)"
                     strokeWidth="6"
                     fill="none"
                     strokeLinecap="round"
                     initial={{ pathLength: 0 }}
                     whileInView={{ pathLength: skill.level / 100 }}
-                    transition={{ duration: 1.5, delay: 0.3 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 2, delay: 0.2 + index * 0.1, ease: [0.65, 0, 0.35, 1] }}
                     viewport={{ once: true }}
-                    style={{
-                      filter: `drop-shadow(0 0 8px var(--neon-blue))`,
-                    }}
                   />
                   <defs>
                     <linearGradient id="skillGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -106,19 +113,29 @@ export default function Skills() {
                     </linearGradient>
                   </defs>
                 </svg>
-                <div className="absolute inset-0 flex items-center justify-center">
+
+                {/* Percentage Text */}
+                <div className="absolute inset-0 flex items-center justify-center z-20">
                   <motion.span
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ delay: 0.8 + index * 0.08 }}
+                    initial={{ opacity: 0, scale: 0.5 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.6 + index * 0.1, duration: 0.5 }}
                     viewport={{ once: true }}
-                    className="text-2xl font-bold text-[var(--neon-blue)]"
+                    className="text-2xl font-black tracking-tighter"
+                    style={{
+                      background: 'linear-gradient(135deg, var(--text-primary) 0%, var(--text-tertiary) 100%)',
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                      backgroundClip: 'text',
+                    }}
                   >
                     {skill.level}%
                   </motion.span>
                 </div>
               </div>
-              <h3 className="text-lg font-semibold text-[var(--text-primary)] group-hover:text-neon-blue transition-colors text-center">
+
+              {/* Skill Title */}
+              <h3 className="relative z-10 text-xl font-bold text-[var(--text-primary)] group-hover:text-neon-blue transition-colors duration-300 text-center tracking-tight">
                 {skill.name}
               </h3>
             </motion.div>

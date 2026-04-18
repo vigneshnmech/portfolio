@@ -9,8 +9,8 @@ export default function Header() {
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-0 w-full bg-[var(--bg-primary)]/80 backdrop-blur-xl z-50 border-b border-[var(--border)]"
+      transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}
+      className="fixed top-0 w-full bg-[var(--bg-primary)]/80 backdrop-blur-xl z-50 border-b border-[var(--border)] shadow-sm"
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">

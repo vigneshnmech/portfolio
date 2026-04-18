@@ -37,8 +37,8 @@ export default function Contacts() {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
-        ease: [0.22, 1, 0.36, 1],
+        duration: 0.8,
+        ease: [0.65, 0, 0.35, 1],
       },
     },
   };
@@ -65,24 +65,26 @@ export default function Contacts() {
   ];
 
   return (
-    <section id="contacts" className="py-32 bg-[var(--bg-secondary)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contacts" className="py-32 bg-[var(--bg-secondary)] relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-screen h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent opacity-50" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}
+          viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-20"
         >
-          <h2 className="text-5xl md:text-6xl font-bold text-[var(--text-primary)] mb-6">
+          <span className="text-neon-blue font-semibold tracking-wider uppercase text-sm mb-4 block">Connect</span>
+          <h2 className="text-5xl md:text-7xl font-bold text-[var(--text-primary)] mb-6 tracking-tight">
             Get In Touch
           </h2>
           <motion.div
             initial={{ width: 0 }}
-            whileInView={{ width: '100px' }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            whileInView={{ width: '80px' }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.65, 0, 0.35, 1] }}
             viewport={{ once: true }}
-            className="h-1 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
+            className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
           <p className="text-[var(--text-secondary)] mt-6 text-lg max-w-2xl mx-auto">
             Have a project in mind? Let's collaborate and create something amazing together.
@@ -102,8 +104,8 @@ export default function Contacts() {
                 key={info.label}
                 href={info.href}
                 variants={itemVariants}
-                whileHover={{ x: 10 }}
-                className="block p-6 rounded-lg bg-[var(--bg-primary)] border border-[var(--border)] hover:border-neon-blue/50 transition-all duration-300 group"
+                whileHover={{ x: 10, backgroundColor: 'var(--bg-secondary)' }}
+                className="block p-6 rounded-2xl bg-[var(--bg-tertiary)] border border-[var(--border)] hover:border-neon-blue/40 transition-all duration-300 group card-hover shadow-lg"
               >
                 <div className="flex items-start gap-4">
                   <span className="text-3xl group-hover:scale-110 transition-transform">{info.icon}</span>
@@ -146,15 +148,15 @@ export default function Contacts() {
 
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.3, ease: [0.65, 0, 0.35, 1] }}
+            viewport={{ once: true, margin: '-100px' }}
             className="md:col-span-3"
           >
             <form
               onSubmit={handleSubmit}
-              className="p-8 rounded-lg bg-[var(--bg-primary)] border border-[var(--border)] hover:border-neon-blue/50 transition-colors duration-300"
+              className="p-8 md:p-10 rounded-2xl bg-[var(--bg-tertiary)] border border-[var(--border)] hover:border-neon-blue/40 transition-all duration-500 card-hover shadow-xl relative"
             >
               <div className="space-y-6">
                 <motion.div
@@ -218,10 +220,10 @@ export default function Contacts() {
                 </motion.div>
 
                 <motion.button
-                  whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(0, 212, 255, 0.3)' }}
+                  whileHover={{ scale: 1.02, boxShadow: '0 10px 30px -10px rgba(0, 240, 255, 0.5)' }}
                   whileTap={{ scale: 0.98 }}
                   type="submit"
-                  className="w-full py-3 px-6 rounded-lg font-semibold bg-gradient-to-r from-neon-blue to-neon-purple text-white hover:shadow-lg transition-all duration-300"
+                  className="w-full py-4 px-6 rounded-xl font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] hover:bg-gradient-to-r hover:from-neon-blue hover:to-neon-purple hover:text-white transition-all duration-300 shadow-md"
                 >
                   Send Message
                 </motion.button>

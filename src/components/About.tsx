@@ -27,31 +27,32 @@ export default function About() {
       opacity: 1,
       x: 0,
       transition: {
-        duration: 0.6,
-        ease: [0.22, 1, 0.36, 1],
+        duration: 0.8,
+        ease: [0.65, 0, 0.35, 1],
       },
     },
   };
 
   return (
-    <section id="about" className="py-32 bg-[var(--bg-secondary)]">
+    <section id="about" className="py-32 bg-[var(--bg-secondary)] relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
+          transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}
+          viewport={{ once: true, margin: '-100px' }}
+          className="text-center mb-16"
         >
-          <h2 className="text-5xl md:text-6xl font-bold text-[var(--text-primary)] mb-6">
+          <span className="text-neon-blue font-semibold tracking-wider uppercase text-sm mb-4 block">Introduction</span>
+          <h2 className="text-5xl md:text-7xl font-bold text-[var(--text-primary)] mb-6 tracking-tight">
             About Me
           </h2>
           <motion.div
             initial={{ width: 0 }}
-            whileInView={{ width: '100px' }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            whileInView={{ width: '80px' }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.65, 0, 0.35, 1] }}
             viewport={{ once: true }}
-            className="h-1 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
+            className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
         </motion.div>
 
@@ -75,13 +76,14 @@ export default function About() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6, ease: [0.65, 0, 0.35, 1] }}
             viewport={{ once: true }}
-            className="p-8 rounded-lg bg-[var(--bg-tertiary)] border border-[var(--border)] hover:border-neon-blue/50 transition-all duration-300"
+            className="p-10 rounded-2xl bg-[var(--bg-tertiary)] border border-[var(--border)] hover:border-neon-blue/50 transition-all duration-300 card-hover shadow-xl relative overflow-hidden"
           >
-            <p className="text-base md:text-lg text-[var(--text-secondary)] leading-relaxed">
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-neon-blue to-neon-purple opacity-50" />
+            <p className="text-base md:text-xl text-[var(--text-secondary)] leading-relaxed font-light">
               Currently pursuing my 3rd year at Bannari Amman Institute of Technology, I am committed to developing mechanical solutions that create positive impact. My journey has been filled with learning, innovation, and a relentless pursuit of excellence.
             </p>
           </motion.div>

@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 
 export default function PremiumCursor() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
-  const [ringPosition, setRingPosition] = useState({ x: 0, y: 0 });
+  const [cursorPosition, setCursorPosition] = useState({ x: -100, y: -100 });
+  const [ringPosition, setRingPosition] = useState({ x: -100, y: -100 });
   const [isHovering, setIsHovering] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -29,9 +29,10 @@ export default function PremiumCursor() {
   const animateCursor = useCallback(() => {
     if (!cursorRef.current || !ringRef.current) return;
 
-    // Inner dot follows mouse quickly (high lerp factor)
-    const cursorLerp = 0.15;
-    const ringLerp = 0.08; // Outer ring follows with delay
+    // Inner dot follows mouse smoothly
+    const cursorLerp = 0.25;
+    // Outer ring creates the smooth trail
+    const ringLerp = 0.1; 
 
     setCursorPosition(prev => ({
       x: prev.x + (mousePosition.x - prev.x) * cursorLerp,
@@ -57,24 +58,13 @@ export default function PremiumCursor() {
     setIsVisible(false);
   }, []);
 
-  // Hover detection with magnetic effect
+  // Hover detection
   const handleMouseOver = useCallback((e: MouseEvent) => {
     const target = e.target as HTMLElement;
     const isInteractive = target.closest('button, a, [role="button"], input, textarea, .project-card, .skill-item, .contact-item');
 
     if (isInteractive) {
       setIsHovering(true);
-
-      // Magnetic effect - slightly move cursor toward element
-      const rect = (isInteractive as Element).getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      const magneticStrength = 0.3;
-
-      setMousePosition(prev => ({
-        x: prev.x + (centerX - prev.x) * magneticStrength,
-        y: prev.y + (centerY - prev.y) * magneticStrength,
-      }));
     } else {
       setIsHovering(false);
     }
@@ -82,11 +72,21 @@ export default function PremiumCursor() {
 
   // Setup event listeners
   useEffect(() => {
-    if (isMobile) return; // Don't add listeners on mobile
+    if (isMobile) return;
 
     window.addEventListener('mousemove', handleMouseMove);
     document.addEventListener('mouseover', handleMouseOver);
     document.addEventListener('mouseleave', handleMouseLeave);
+
+    // Initial position without animation delay by setting it directly once
+    const handleInitialMove = (e: MouseEvent) => {
+      setCursorPosition({ x: e.clientX, y: e.clientY });
+      setRingPosition({ x: e.clientX, y: e.clientY });
+      setMousePosition({ x: e.clientX, y: e.clientY });
+      setIsVisible(true);
+      window.removeEventListener('mousemove', handleInitialMove);
+    };
+    window.addEventListener('mousemove', handleInitialMove);
 
     // Start animation loop
     animationFrameRef.current = requestAnimationFrame(animateCursor);
@@ -95,6 +95,7 @@ export default function PremiumCursor() {
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseover', handleMouseOver);
       document.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('mousemove', handleInitialMove);
 
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
@@ -102,15 +103,14 @@ export default function PremiumCursor() {
     };
   }, [handleMouseMove, handleMouseOver, handleMouseLeave, animateCursor, isMobile]);
 
-  // Don't render on mobile
   if (isMobile) return null;
 
   return (
     <>
-      {/* Inner dot - follows mouse quickly */}
+      {/* Inner dot */}
       <div
         ref={cursorRef}
-        className={`pointer-events-none fixed z-50 transition-all duration-200 ease-out ${
+        className={`pointer-events-none fixed z-[9999] transition-opacity duration-300 ease-out ${
           isVisible ? 'opacity-100' : 'opacity-0'
         }`}
         style={{
@@ -120,21 +120,18 @@ export default function PremiumCursor() {
         }}
       >
         <div
-          className={`w-2 h-2 rounded-full transition-all duration-200 ease-out ${
+          className={`rounded-full transition-all duration-300 ease-[0.65,0,0.35,1] ${
             isHovering
-              ? 'w-3 h-3 bg-neon-blue shadow-lg shadow-neon-blue/60 scale-125'
-              : 'bg-neon-blue dark:bg-neon-blue/80 light:bg-gray-900'
+              ? 'w-1 h-1 bg-transparent' // disappear inner dot on hover
+              : 'w-2 h-2 bg-neon-blue drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]'
           }`}
-          style={{
-            mixBlendMode: 'difference',
-          }}
         />
       </div>
 
-      {/* Outer ring - follows with delay */}
+      {/* Outer ring */}
       <div
         ref={ringRef}
-        className={`pointer-events-none fixed z-40 transition-all duration-300 ease-out ${
+        className={`pointer-events-none fixed z-[9998] transition-opacity duration-300 ease-out ${
           isVisible ? 'opacity-100' : 'opacity-0'
         }`}
         style={{
@@ -144,33 +141,13 @@ export default function PremiumCursor() {
         }}
       >
         <div
-          className={`w-8 h-8 rounded-full border-2 transition-all duration-300 ease-out ${
+          className={`rounded-full transition-all duration-300 ease-[0.65,0,0.35,1] flex items-center justify-center ${
             isHovering
-              ? 'w-12 h-12 border-neon-blue/70 shadow-xl shadow-neon-blue/40 scale-110'
-              : 'border-neon-blue/50 dark:border-neon-blue/40 light:border-gray-400'
+              ? 'w-16 h-16 border-[1.5px] border-neon-blue/80 bg-neon-blue/10 backdrop-blur-[2px] shadow-[0_0_20px_rgba(0,240,255,0.3)]'
+              : 'w-8 h-8 border border-neon-blue/50'
           }`}
-          style={{
-            mixBlendMode: 'exclusion',
-            backdropFilter: isHovering ? 'blur(2px)' : 'none',
-          }}
         />
       </div>
-
-      {/* Glow effect on hover */}
-      {isHovering && (
-        <div
-          className="pointer-events-none fixed z-30 rounded-full transition-all duration-300 ease-out"
-          style={{
-            left: ringPosition.x,
-            top: ringPosition.y,
-            width: '60px',
-            height: '60px',
-            transform: 'translate(-50%, -50%)',
-            background: 'radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%)',
-            filter: 'blur(8px)',
-          }}
-        />
-      )}
     </>
   );
 }

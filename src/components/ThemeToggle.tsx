@@ -9,14 +9,24 @@ export default function ThemeToggle() {
   return (
     <motion.button
       onClick={toggleTheme}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.95 }}
-      className="relative p-2 rounded-full dark:bg-gray-800/50 light:bg-gray-200/50 dark:hover:bg-gray-700/50 light:hover:bg-gray-300/50 transition-colors backdrop-blur-sm"
+      whileHover={{ scale: 1.15, rotate: 5 }}
+      whileTap={{ scale: 0.9 }}
+      className="relative p-2.5 rounded-full bg-[var(--bg-tertiary)] border border-[var(--border)] shadow-md hover:shadow-lg transition-all backdrop-blur-md overflow-hidden group"
       aria-label="Toggle theme"
     >
+      <motion.div
+        initial={false}
+        animate={{ 
+          rotate: isDark ? 0 : 180,
+          scale: isDark ? 1 : 0
+        }}
+        transition={{ duration: 0.5, ease: [0.65, 0, 0.35, 1] }}
+        className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-r from-neon-blue/10 to-neon-purple/10"
+      />
+      
       {isDark ? (
         <svg
-          className="w-5 h-5 text-neon-blue"
+          className="w-5 h-5 text-neon-blue relative z-10"
           fill="currentColor"
           viewBox="0 0 20 20"
         >
@@ -24,7 +34,7 @@ export default function ThemeToggle() {
         </svg>
       ) : (
         <svg
-          className="w-5 h-5 text-yellow-500"
+          className="w-5 h-5 text-yellow-500 relative z-10 drop-shadow-md"
           fill="currentColor"
           viewBox="0 0 20 20"
         >
