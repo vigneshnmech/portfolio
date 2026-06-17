@@ -27,24 +27,15 @@ export default function PremiumCursor() {
 
   // Smooth animation using requestAnimationFrame
   const animateCursor = useCallback(() => {
-    if (!cursorRef.current || !ringRef.current) return;
-
-    // Inner dot follows mouse smoothly
-    const cursorLerp = 0.25;
-    // Outer ring creates the smooth trail
-    const ringLerp = 0.1; 
-
     setCursorPosition(prev => ({
-      x: prev.x + (mousePosition.x - prev.x) * cursorLerp,
-      y: prev.y + (mousePosition.y - prev.y) * cursorLerp,
+      x: prev.x + (mousePosition.x - prev.x) * 0.25,
+      y: prev.y + (mousePosition.y - prev.y) * 0.25,
     }));
 
     setRingPosition(prev => ({
-      x: prev.x + (mousePosition.x - prev.x) * ringLerp,
-      y: prev.y + (mousePosition.y - prev.y) * ringLerp,
+      x: prev.x + (mousePosition.x - prev.x) * 0.1,
+      y: prev.y + (mousePosition.y - prev.y) * 0.1,
     }));
-
-    animationFrameRef.current = requestAnimationFrame(animateCursor);
   }, [mousePosition]);
 
   // Mouse move handler
@@ -89,7 +80,12 @@ export default function PremiumCursor() {
     window.addEventListener('mousemove', handleInitialMove);
 
     // Start animation loop
-    animationFrameRef.current = requestAnimationFrame(animateCursor);
+    const animationLoop = () => {
+      if (!cursorRef.current || !ringRef.current) return;
+      animateCursor();
+      animationFrameRef.current = requestAnimationFrame(animationLoop);
+    };
+    animationFrameRef.current = requestAnimationFrame(animationLoop);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);

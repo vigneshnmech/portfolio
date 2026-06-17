@@ -87,11 +87,11 @@ export default function Contacts() {
             className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
           <p className="text-[var(--text-secondary)] mt-6 text-lg max-w-2xl mx-auto">
-            Have a project in mind? Let's collaborate and create something amazing together.
+            Have a project in mind? Let&apos;s collaborate and create something amazing together.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-5 gap-8 mb-16">
+        <div className="grid md:grid-cols-5 gap-6 md:gap-8 mb-16">
           <motion.div
             variants={containerVariants}
             initial="hidden"
@@ -99,7 +99,7 @@ export default function Contacts() {
             viewport={{ once: true, margin: '-100px' }}
             className="md:col-span-2 space-y-6"
           >
-            {contactInfo.map((info, idx) => (
+            {contactInfo.map((info) => (
               <motion.a
                 key={info.label}
                 href={info.href}
@@ -241,7 +241,7 @@ export default function Contacts() {
           className="text-center pt-8 border-t border-[var(--border)]"
         >
           <p className="text-[var(--text-tertiary)]">
-            © 2024 Vignesh. All rights reserved.
+            &copy; 2024 Vignesh. All rights reserved.
           </p>
         </motion.div>
       </div>

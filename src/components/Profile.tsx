@@ -4,22 +4,6 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 
-const roles = [
-  "Mechanical Engineer",
-  "Problem Solver",
-  "Innovation Driver",
-  "Future Builder",
-  "Creative Thinker"
-];
-
-const institutions = [
-  "BANNARI AMMAN INSTITUTE OF TECHNOLOGY",
-  "Mechanical Engineering Student",
-  "3rd Year Undergraduate",
-  "Engineering Excellence",
-  "Innovation Hub"
-];
-
 export default function Profile() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -31,64 +15,48 @@ export default function Profile() {
   const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
 
-  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
-  const [currentInstitutionIndex, setCurrentInstitutionIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
-  // Cycle through roles every 3 seconds
   useEffect(() => {
-    const roleInterval = setInterval(() => {
-      setIsAnimating(true);
-      setTimeout(() => {
-        setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-        setIsAnimating(false);
-      }, 400);
-    }, 3500);
-
-    return () => clearInterval(roleInterval);
-  }, []);
-
-  // Cycle through institutions every 4 seconds (offset from roles)
-  useEffect(() => {
-    const institutionInterval = setInterval(() => {
-      setIsAnimating(true);
-      setTimeout(() => {
-        setCurrentInstitutionIndex((prev) => (prev + 1) % institutions.length);
-        setIsAnimating(false);
-      }, 400);
-    }, 4500);
-
-    return () => clearInterval(institutionInterval);
+    setMounted(true);
   }, []);
 
   return (
-    <section ref={ref} id="profile" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-      {/* Background Image with Parallax */}
-      <motion.div
-        style={{ y, scale }}
-        initial={{ scale: 1.1, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.5, ease: "easeInOut" as const }}
-        className="absolute inset-0 w-full h-full"
-      >
+    <section ref={ref} id="profile" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+      {/* Background Image - Full Cover */}
+      <div className="absolute inset-0 w-full h-full">
         <Image
           src="/hero-bg.jpeg"
           alt="Hero Background"
           fill
-          className="object-cover object-center"
+          className="object-cover object-center w-full h-full"
           priority
           quality={100}
         />
-      </motion.div>
+      </div>
 
-      {/* Cinematic Dark Overlay */}
-      <motion.div
-        style={{ opacity }}
-        className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/70 to-[var(--bg-primary)]"
-      />
-
-      {/* Subtle Grid / Texture could go here or Neon Glow Effect */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--shadow-color)_0%,_transparent_60%)] mix-blend-screen opacity-50" />
+      {/* Animated Background Gradients - Overlay */}
+      <div className="absolute inset-0 w-full h-full">
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-[var(--bg-primary)]/95" />
+        
+        {/* Animated orbs */}
+        <motion.div
+          animate={{
+            x: [0, 50, 0],
+            y: [0, 50, 0],
+          }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-20 right-20 w-72 h-72 bg-neon-blue/5 rounded-full blur-[100px] pointer-events-none"
+        />
+        <motion.div
+          animate={{
+            x: [0, -50, 0],
+            y: [0, -50, 0],
+          }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+          className="absolute bottom-20 left-20 w-96 h-96 bg-neon-purple/5 rounded-full blur-[100px] pointer-events-none"
+        />
+      </div>
 
       {/* Content */}
       <div className="relative z-10 text-center px-4 max-w-5xl mx-auto flex flex-col items-center">
@@ -99,13 +67,12 @@ export default function Profile() {
           transition={{ duration: 1, delay: 0.2, ease: "easeInOut" as const }}
         >
           <motion.h1
-            className="text-[12vw] md:text-[8rem] lg:text-[10rem] font-black mb-2 leading-none tracking-tighter"
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-2 leading-none tracking-tighter"
             style={{
               background: 'linear-gradient(135deg, #ffffff 0%, var(--text-secondary) 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
-              textShadow: '0 10px 40px rgba(0,0,0,0.5)',
             }}
           >
             VIGNESH
@@ -117,59 +84,29 @@ export default function Profile() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.4, ease: "easeInOut" as const }}
-          className="space-y-4 mb-10 w-full max-w-3xl"
+          className="mb-10 w-full max-w-3xl"
         >
-          <div className="relative h-10 md:h-14 overflow-hidden flex justify-center">
-            <motion.p
-              key={`role-${currentRoleIndex}`}
-              initial={{ y: 50, opacity: 0, rotateX: -60 }}
-              animate={{
-                y: isAnimating ? -50 : 0,
-                opacity: isAnimating ? 0 : 1,
-                rotateX: isAnimating ? 60 : 0
-              }}
-              exit={{ y: -50, opacity: 0, rotateX: 60 }}
-              transition={{
-                duration: 0.8,
-                ease: "easeInOut" as const,
-              }}
-              className="absolute text-2xl md:text-4xl font-bold tracking-tight"
-              style={{
-                background: 'linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              {roles[currentRoleIndex]}
-            </motion.p>
-          </div>
-
-          <div className="relative h-6 md:h-8 overflow-hidden flex justify-center">
-            <motion.p
-              key={`institution-${currentInstitutionIndex}`}
-              initial={{ y: 30, opacity: 0 }}
-              animate={{
-                y: isAnimating ? -30 : 0,
-                opacity: isAnimating ? 0 : 1,
-              }}
-              transition={{
-                duration: 0.6,
-                ease: "easeInOut" as const,
-                delay: 0.1
-              }}
-              className="absolute text-sm md:text-lg text-[var(--text-tertiary)] tracking-[0.2em] uppercase font-medium"
-            >
-              {institutions[currentInstitutionIndex]}
-            </motion.p>
-          </div>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.6, ease: "easeInOut" as const }}
+            className="text-2xl md:text-4xl font-bold tracking-tight"
+            style={{
+              background: 'linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}
+          >
+            Mechanical Engineering
+          </motion.p>
         </motion.div>
 
         {/* Description */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.6, ease: "easeInOut" as const }}
+          transition={{ duration: 1, delay: 0.8, ease: "easeInOut" as const }}
           className="text-base md:text-xl text-[var(--text-secondary)] mb-12 max-w-2xl mx-auto leading-relaxed font-light"
         >
           Passionate about innovation and excellence. Building amazing solutions through mechanical engineering and creative problem-solving.
@@ -179,20 +116,20 @@ export default function Profile() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.8, ease: "easeInOut" as const }}
-          className="flex flex-col sm:flex-row gap-6 justify-center items-center"
+          transition={{ duration: 1, delay: 0.9, ease: "easeInOut" as const }}
+          className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center mb-16"
         >
           <motion.a
             href="#projects"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
-            className="group relative px-8 py-4 rounded-full font-semibold text-[var(--bg-primary)] overflow-hidden"
+            className="group relative px-8 py-4 rounded-full font-semibold text-white overflow-hidden whitespace-nowrap shadow-lg"
           >
             <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-neon-blue to-neon-purple transition-all duration-300 ease-out group-hover:scale-110"></span>
             <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-neon-purple to-neon-pink opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out"></span>
             <span className="relative flex items-center justify-center gap-2">
-              View My Work
-              <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              Explore Projects
+              <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </span>
@@ -202,9 +139,14 @@ export default function Profile() {
             href="#contacts"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
-            className="px-8 py-4 rounded-full font-semibold border border-[var(--border)] text-[var(--text-primary)] backdrop-blur-md bg-[var(--bg-secondary)]/30 hover:bg-[var(--bg-secondary)]/60 hover:border-neon-blue/50 transition-all duration-300 shadow-lg"
+            className="group px-8 py-4 rounded-full font-semibold border-2 border-white text-white backdrop-blur-md bg-white/10 hover:bg-white/20 hover:border-neon-blue transition-all duration-300 shadow-lg whitespace-nowrap"
           >
-            Get In Touch
+            <span className="flex items-center justify-center gap-2">
+              Get In Touch
+              <svg className="w-5 h-5 transform group-hover:rotate-45 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </span>
           </motion.a>
         </motion.div>
       </div>
@@ -213,17 +155,17 @@ export default function Profile() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.2 }}
-        className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-2"
+        transition={{ duration: 1, delay: 1.3 }}
+        className="absolute bottom-8 sm:bottom-12 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-3"
       >
-        <span className="text-xs uppercase tracking-widest text-[var(--text-tertiary)] font-medium">Scroll</span>
+        <span className="text-xs uppercase tracking-widest text-white font-semibold opacity-80">Scroll to Explore</span>
         <motion.div
-          className="w-6 h-10 border border-[var(--text-tertiary)] rounded-full flex justify-center p-1"
+          className="w-6 h-10 border-2 border-white rounded-full flex justify-center p-2 backdrop-blur-sm bg-white/10"
         >
           <motion.div
-            animate={{ y: [0, 16, 0], opacity: [0.5, 1, 0.5] }}
+            animate={{ y: [0, 8, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" as const }}
-            className="w-1 h-2 bg-neon-blue rounded-full"
+            className="w-1 h-2 bg-gradient-to-b from-neon-blue to-neon-purple rounded-full"
           />
         </motion.div>
       </motion.div>

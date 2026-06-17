@@ -17,7 +17,7 @@ export default function Header() {
           <div className="flex-shrink-0">
             <Link
               href="#profile"
-              className="text-2xl font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent hover:opacity-80 transition-opacity"
+              className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent hover:opacity-80 transition-opacity"
             >
               Vignesh
             </Link>
