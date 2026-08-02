@@ -3,10 +3,10 @@
 import { motion } from 'framer-motion';
 
 const aboutLines = [
-  "Passionate Mechanical Engineering student",
-  "Driven by innovation and problem-solving",
-  "Transforming ideas into reality",
-  "Building the future, one project at a time"
+  'Fourth-year Mechanical Engineering student at Bannari Amman Institute of Technology',
+  'Focused on automotive systems, lean manufacturing, and industrial problem-solving',
+  'Bridging technical design with operations, procurement, and business impact',
+  'Eager to build practical solutions that improve efficiency and performance',
 ];
 
 export default function About() {
@@ -28,7 +28,7 @@ export default function About() {
       x: 0,
       transition: {
         duration: 0.8,
-        ease: "easeInOut" as const,
+        ease: 'easeInOut' as const,
       },
     },
   };
@@ -39,7 +39,7 @@ export default function About() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" as const }}
+          transition={{ duration: 0.8, ease: 'easeInOut' as const }}
           viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-16"
         >
@@ -50,13 +50,13 @@ export default function About() {
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" as const }}
+            transition={{ duration: 0.8, delay: 0.2, ease: 'easeInOut' as const }}
             viewport={{ once: true }}
             className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
         </motion.div>
 
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <motion.div
             variants={containerVariants}
             initial="hidden"
@@ -78,14 +78,34 @@ export default function About() {
           <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6, ease: "easeInOut" as const }}
+            transition={{ duration: 0.8, delay: 0.6, ease: 'easeInOut' as const }}
             viewport={{ once: true }}
             className="p-10 rounded-2xl bg-[var(--bg-tertiary)] border border-[var(--border)] hover:border-neon-blue/50 transition-all duration-300 card-hover shadow-xl relative overflow-hidden"
           >
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-neon-blue to-neon-purple opacity-50" />
             <p className="text-base md:text-xl text-[var(--text-secondary)] leading-relaxed font-light">
-              Currently pursuing my 3rd year at Bannari Amman Institute of Technology, I am committed to developing mechanical solutions that create positive impact. My journey has been filled with learning, innovation, and a relentless pursuit of excellence.
+              I combine strong technical foundations with hands-on exposure to automotive service, manufacturing operations, and process improvement. My goal is to connect engineering design with real-world business value through practical, measurable impact.
             </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.7, ease: 'easeInOut' as const }}
+            viewport={{ once: true }}
+            className="mt-10 grid gap-4 md:grid-cols-2"
+          >
+            {[
+              { title: 'Education', value: 'B.E. Mechanical Engineering, BAIT' },
+              { title: 'Strength', value: 'Problem-solving with real-world execution' },
+              { title: 'Experience', value: 'Automotive service + manufacturing internship exposure' },
+              { title: 'Approach', value: 'Focused on efficiency, lean thinking, and measurable improvement' },
+            ].map((item) => (
+              <div key={item.title} className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)]/70 p-5 shadow-sm">
+                <p className="text-sm uppercase tracking-[0.2em] text-neon-blue">{item.title}</p>
+                <p className="mt-2 text-[var(--text-primary)]">{item.value}</p>
+              </div>
+            ))}
           </motion.div>
         </div>
       </div>

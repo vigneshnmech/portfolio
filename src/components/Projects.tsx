@@ -1,39 +1,62 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useState } from 'react';
 
 const projects = [
   {
-    title: 'Automated Assembly Line',
-    description: 'Designed and implemented an automated assembly system for manufacturing processes, improving efficiency by 40%.',
-    tech: ['SolidWorks', 'PLC Programming', 'Automation'],
+    title: 'Hybrid Nano-Enhanced PCM for Solar Storage',
+    category: 'Research Project',
+    year: '2024',
+    summary: 'Explored a hybrid nano-enhanced PCM for latent heat storage to support better energy retention in solar-based systems.',
+    impact: 'Strengthened understanding of material behavior and thermal performance for practical storage applications.',
+    approach: 'Investigated material behavior through structured analysis and research-based evaluation of thermal performance.',
+    outcome: 'Built a stronger foundation for applying advanced thermal storage concepts in future engineering work.',
+    highlights: ['Thermal systems', 'Material analysis', 'Energy storage'],
+    icon: '☀️',
+    gradient: 'from-[#00f0ff] to-[#0055ff]',
+  },
+  {
+    title: 'Two-Stage Reduction Gearbox',
+    category: 'Mechanical Design',
+    year: '2023',
+    summary: 'Designed a two-stage reduction gearbox with a focus on mechanical power transmission and compact practical engineering.',
+    impact: 'Connected theoretical design principles with a realistic, buildable transmission solution.',
+    approach: 'Focused on how gear arrangement, design constraints, and mechanical efficiency can work together in a practical build.',
+    outcome: 'Delivered a clear and well-structured mechanical design concept that reflects real-world engineering thinking.',
+    highlights: ['Gear design', 'CAD thinking', 'Power transmission'],
     icon: '⚙️',
-    gradient: 'from-[#00f0ff] to-[#0055ff]'
+    gradient: 'from-[#ff0055] to-[#ffaa00]',
   },
   {
-    title: 'Heat Exchanger Design',
-    description: 'Optimized heat exchanger design for industrial applications, reducing energy consumption by 25%.',
-    tech: ['CFD Analysis', 'AutoCAD', 'Thermodynamics'],
-    icon: '🔥',
-    gradient: 'from-[#ff0055] to-[#ffaa00]'
+    title: 'Touch Point Analysis for SUV Vehicle',
+    category: 'Automotive Insight',
+    year: '2023',
+    summary: 'Studied vehicle and user touch points to identify experience improvements and sharper automotive design opportunities.',
+    impact: 'Brought a user-centered lens into vehicle interaction analysis and product thinking.',
+    approach: 'Mapped how users interact with the vehicle experience and translated those insights into improvement opportunities.',
+    outcome: 'Provided a practical perspective on design refinement rooted in user experience and automotive context.',
+    highlights: ['Automotive', 'User analysis', 'Experience mapping'],
+    icon: '🚗',
+    gradient: 'from-[#8a2be2] to-[#ff00ff]',
   },
   {
-    title: 'Robotic Arm Prototype',
-    description: 'Developed a prototype robotic arm for precision manufacturing tasks with advanced control systems.',
-    tech: ['Mechanical Design', 'Control Systems', 'Prototyping'],
-    icon: '🤖',
-    gradient: 'from-[#8a2be2] to-[#ff00ff]'
-  },
-  {
-    title: 'Sustainable Energy System',
-    description: 'Designed a hybrid renewable energy system for rural electrification projects.',
-    tech: ['System Design', 'Renewable Energy', 'Simulation'],
-    icon: '⚡',
-    gradient: 'from-[#00ff88] to-[#00aaff]'
+    title: 'Digitalization of the Board',
+    category: 'Operations Improvement',
+    year: '2024',
+    summary: 'Worked on improving board-level visibility and communication through digital and process-oriented thinking.',
+    impact: 'Supported stronger operational clarity and more efficient task coordination.',
+    approach: 'Applied structured thinking to improve visibility, communication flow, and operational efficiency in a board-level setting.',
+    outcome: 'Highlighted how thoughtful digitalization can improve coordination without losing practicality.',
+    highlights: ['Process improvement', 'Digital workflow', 'Operational clarity'],
+    icon: '💻',
+    gradient: 'from-[#00ff88] to-[#00aaff]',
   },
 ];
 
 export default function Projects() {
+  const [activeProject, setActiveProject] = useState<(typeof projects)[number] | null>(null);
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -52,14 +75,13 @@ export default function Projects() {
       y: 0,
       transition: {
         duration: 0.8,
-        ease: "easeInOut" as const,
+        ease: 'easeInOut' as const,
       },
     },
   };
 
   return (
     <section id="projects" className="py-32 bg-[var(--bg-secondary)] relative overflow-hidden">
-      {/* Decorative Background Elements */}
       <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-neon-blue/5 blur-[100px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 rounded-full bg-neon-purple/5 blur-[100px] pointer-events-none" />
 
@@ -67,7 +89,7 @@ export default function Projects() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" as const }}
+          transition={{ duration: 0.8, ease: 'easeInOut' as const }}
           viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-24"
         >
@@ -78,11 +100,21 @@ export default function Projects() {
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" as const }}
+            transition={{ duration: 0.8, delay: 0.2, ease: 'easeInOut' as const }}
             viewport={{ once: true }}
             className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
         </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: 'easeInOut' as const }}
+          viewport={{ once: true }}
+          className="mx-auto mb-10 max-w-3xl text-center text-lg text-[var(--text-secondary)]"
+        >
+          Selected work spanning research, design, automotive analysis, and operational improvement.
+        </motion.p>
 
         <motion.div
           variants={containerVariants}
@@ -92,78 +124,132 @@ export default function Projects() {
           className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10"
         >
           {projects.map((project) => (
-            <motion.div
+            <motion.button
               key={project.title}
+              type="button"
               variants={itemVariants}
-              className="group relative h-[450px] rounded-2xl overflow-hidden cursor-pointer bg-[var(--bg-tertiary)] border border-[var(--border)] card-hover shadow-lg"
+              whileHover={{ y: -8, scale: 1.01 }}
+              onClick={() => setActiveProject(project)}
+              className="group relative min-h-[420px] rounded-3xl overflow-hidden border border-[var(--border)] bg-[var(--bg-tertiary)] shadow-[0_20px_60px_rgba(0,0,0,0.14)] text-left"
             >
-              {/* Simulated Image Background that Zooms on Hover */}
-              <div className="absolute inset-0 overflow-hidden rounded-2xl">
+              <div className="absolute inset-0 overflow-hidden rounded-3xl">
                 <motion.div
-                  className={`w-full h-full bg-gradient-to-br ${project.gradient} opacity-20`}
-                  transition={{ duration: 0.7, ease: "easeInOut" as const }}
-                  style={{ scale: 1 }}
-                  whileHover={{ scale: 1.15 }}
+                  className={`h-full w-full bg-gradient-to-br ${project.gradient} opacity-20`}
+                  transition={{ duration: 0.7, ease: 'easeInOut' as const }}
+                  whileHover={{ scale: 1.12, rotate: -1 }}
                 />
-                
-                {/* Large blurry icon as a background texture */}
-                <motion.div 
-                  className="absolute -right-10 -bottom-10 text-[15rem] opacity-10 drop-shadow-2xl"
-                  transition={{ duration: 0.7, ease: "easeInOut" as const }}
-                  whileHover={{ scale: 1.2, rotate: -5 }}
+                <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/85 to-transparent" />
+                <motion.div
+                  className="absolute -right-8 -bottom-8 text-[12rem] opacity-10 drop-shadow-2xl"
+                  transition={{ duration: 0.7, ease: 'easeInOut' as const }}
+                  whileHover={{ scale: 1.1, rotate: -5 }}
                 >
                   {project.icon}
                 </motion.div>
-                
-                {/* CSS Pattern Overlay for Texture */}
-                <div className="absolute inset-0 opacity-[0.03] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMCIvPgo8cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPg==')] mix-blend-overlay"></div>
               </div>
 
-              {/* Dynamic Dark Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/80 to-transparent opacity-90 group-hover:opacity-75 transition-opacity duration-500 will-change-auto" />
+              <div className="relative z-10 flex h-full flex-col justify-between p-8">
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full border border-[var(--border)] bg-[var(--bg-secondary)]/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-neon-blue">
+                    {project.category}
+                  </span>
+                  <span className="text-sm font-medium text-[var(--text-secondary)]">{project.year}</span>
+                </div>
 
-              {/* Content Box */}
-              <div className="relative z-10 h-full flex flex-col justify-end p-8 md:p-10">
-                <div className="translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-in-out">
-                  
-                  {/* Floating Icon */}
-                  <div className="w-16 h-16 rounded-full bg-[var(--bg-secondary)]/50 backdrop-blur-md border border-[var(--border)] flex items-center justify-center text-2xl mb-6 shadow-xl transform origin-bottom -translate-y-4 group-hover:translate-y-0 group-hover:scale-110 group-hover:border-neon-blue/50 transition-all duration-500">
+                <div className="mt-8">
+                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)]/60 text-2xl shadow-lg backdrop-blur-sm">
                     {project.icon}
                   </div>
 
-                  <h3 className="text-3xl font-bold text-[var(--text-primary)] mb-3 group-hover:text-neon-blue transition-colors duration-300">
+                  <h3 className="text-2xl font-semibold text-[var(--text-primary)] transition-colors duration-300 group-hover:text-neon-blue">
                     {project.title}
                   </h3>
-                  
-                  {/* Text Reveal Wrapper */}
-                  <div className="overflow-hidden mb-6 h-0 group-hover:h-[80px] transition-all duration-500 ease-in-out">
-                    <p className="text-[var(--text-secondary)] leading-relaxed md:text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                      {project.description}
-                    </p>
-                  </div>
 
-                  {/* Tech Tags */}
-                  <div className="flex flex-wrap gap-3 items-center">
-                    {project.tech.map((tech, techIdx) => (
+                  <p className="mt-4 text-[var(--text-secondary)] leading-relaxed">
+                    {project.summary}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.highlights.map((highlight) => (
                       <span
-                        key={tech}
-                        className="px-4 py-1.5 bg-[var(--bg-secondary)]/80 backdrop-blur-sm text-[var(--text-secondary)] group-hover:text-neon-blue border border-[var(--border)] group-hover:border-neon-blue/30 rounded-full text-xs md:text-sm font-medium transition-all duration-300"
-                        style={{
-                          transitionDelay: `${techIdx * 50}ms`
-                        }}
+                        key={highlight}
+                        className="rounded-full border border-[var(--border)] bg-[var(--bg-secondary)]/80 px-3 py-1 text-xs font-medium text-[var(--text-secondary)]"
                       >
-                        {tech}
+                        {highlight}
                       </span>
                     ))}
                   </div>
+                </div>
 
+                <div className="mt-8 border-t border-[var(--border)]/70 pt-4">
+                  <p className="text-xs uppercase tracking-[0.25em] text-neon-blue">Impact</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {project.impact}
+                  </p>
                 </div>
               </div>
-
-            </motion.div>
+            </motion.button>
           ))}
         </motion.div>
       </div>
+
+      <AnimatePresence>
+        {activeProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 px-4 py-8 backdrop-blur-md"
+            onClick={() => setActiveProject(null)}
+          >
+            <motion.div
+              initial={{ y: 24, opacity: 0, scale: 0.96 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: 16, opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.25, ease: 'easeInOut' as const }}
+              onClick={(event) => event.stopPropagation()}
+              className="w-full max-w-2xl rounded-3xl border border-[var(--border)] bg-[var(--bg-primary)] p-8 shadow-2xl"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-sm font-semibold uppercase tracking-[0.25em] text-neon-blue">{activeProject.category}</p>
+                  <h3 className="mt-2 text-3xl font-semibold text-[var(--text-primary)]">{activeProject.title}</h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(null)}
+                  className="rounded-full border border-[var(--border)] bg-[var(--bg-secondary)] px-3 py-2 text-sm text-[var(--text-secondary)] transition hover:text-white"
+                  aria-label="Close project details"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-tertiary)] p-6">
+                <p className="text-[var(--text-secondary)] leading-relaxed">{activeProject.summary}</p>
+                <div className="mt-6 grid gap-4 md:grid-cols-2">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.25em] text-neon-blue">Approach</p>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{activeProject.approach}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.25em] text-neon-blue">Outcome</p>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{activeProject.outcome}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {activeProject.highlights.map((highlight) => (
+                  <span key={highlight} className="rounded-full border border-[var(--border)] bg-[var(--bg-secondary)] px-3 py-1 text-sm text-[var(--text-secondary)]">
+                    {highlight}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

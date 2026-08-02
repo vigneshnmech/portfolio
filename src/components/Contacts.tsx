@@ -38,7 +38,7 @@ export default function Contacts() {
       y: 0,
       transition: {
         duration: 0.8,
-        ease: "easeInOut" as const,
+        ease: 'easeInOut' as const,
       },
     },
   };
@@ -47,20 +47,20 @@ export default function Contacts() {
     {
       icon: '✉️',
       label: 'Email',
-      value: 'vignesh.n@example.com',
-      href: 'mailto:vignesh.n@example.com',
+      value: 'vigneshnmech@gmail.com',
+      href: 'mailto:vigneshnmech@gmail.com',
     },
     {
       icon: '📱',
       label: 'Phone',
-      value: '+91 98765 43210',
-      href: 'tel:+919876543210',
+      value: '+91 63791 12304',
+      href: 'tel:+916379112304',
     },
     {
       icon: '📍',
       label: 'Location',
-      value: 'Coimbatore, Tamil Nadu, India',
-      href: '#',
+      value: 'Erode, Tamil Nadu, India',
+      href: 'https://maps.google.com/?q=Erode%2C+Tamil+Nadu%2C+India',
     },
   ];
 
@@ -71,7 +71,7 @@ export default function Contacts() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" as const }}
+          transition={{ duration: 0.8, ease: 'easeInOut' as const }}
           viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-20"
         >
@@ -82,12 +82,12 @@ export default function Contacts() {
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" as const }}
+            transition={{ duration: 0.8, delay: 0.2, ease: 'easeInOut' as const }}
             viewport={{ once: true }}
             className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
           <p className="text-[var(--text-secondary)] mt-6 text-lg max-w-2xl mx-auto">
-            Have a project in mind? Let&apos;s collaborate and create something amazing together.
+            Open to internships, collaborative projects, and opportunities where engineering meets impact.
           </p>
         </motion.div>
 
@@ -99,6 +99,12 @@ export default function Contacts() {
             viewport={{ once: true, margin: '-100px' }}
             className="md:col-span-2 space-y-6"
           >
+            <motion.div variants={itemVariants} className="rounded-2xl border border-[var(--border)] bg-[var(--bg-tertiary)] p-6 shadow-lg">
+              <p className="text-sm uppercase tracking-[0.2em] text-neon-blue">Availability</p>
+              <p className="mt-3 text-[var(--text-secondary)]">
+                Open to internships, industrial projects, and opportunities where engineering can create measurable value.
+              </p>
+            </motion.div>
             {contactInfo.map((info) => (
               <motion.a
                 key={info.label}
@@ -121,36 +127,23 @@ export default function Contacts() {
               </motion.a>
             ))}
 
-            <motion.div
-              variants={itemVariants}
-              className="pt-4"
-            >
-              <h4 className="text-lg font-semibold text-[var(--text-primary)] mb-4">Follow Me</h4>
-              <div className="flex gap-4">
-                {[
-                  { icon: '💼', label: 'LinkedIn', href: '#' },
-                  { icon: '🐙', label: 'GitHub', href: '#' },
-                  { icon: '𝕏', label: 'Twitter', href: '#' },
-                ].map((social) => (
-                  <motion.a
-                    key={social.label}
-                    href={social.href}
-                    whileHover={{ scale: 1.2, rotate: 10 }}
-                    whileTap={{ scale: 0.9 }}
-                    className="w-12 h-12 bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 rounded-full flex items-center justify-center text-xl hover:border border-neon-blue/50 transition-all"
-                  >
-                    {social.icon}
-                  </motion.a>
-                ))}
-              </div>
+            <motion.div variants={itemVariants} className="pt-4">
+              <h4 className="text-lg font-semibold text-[var(--text-primary)] mb-4">Resume</h4>
+              <a
+                href="/VIGNESH%20N%20RESUME%20.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center rounded-full border border-neon-blue/40 px-4 py-2 text-sm font-semibold text-neon-blue hover:bg-neon-blue/10 transition-all"
+              >
+                Download Resume
+              </a>
             </motion.div>
           </motion.div>
 
-          {/* Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "easeInOut" as const }}
+            transition={{ duration: 0.8, delay: 0.3, ease: 'easeInOut' as const }}
             viewport={{ once: true, margin: '-100px' }}
             className="md:col-span-3"
           >
@@ -174,7 +167,7 @@ export default function Contacts() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    placeholder="John Doe"
+                    placeholder="Your name"
                     className="w-full px-4 py-3 bg-[var(--bg-secondary)] border border-[var(--border)] rounded-lg focus:outline-none focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 text-[var(--text-primary)] placeholder-[var(--text-tertiary)] transition-all"
                   />
                 </motion.div>
@@ -194,7 +187,7 @@ export default function Contacts() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    placeholder="john@example.com"
+                    placeholder="you@example.com"
                     className="w-full px-4 py-3 bg-[var(--bg-secondary)] border border-[var(--border)] rounded-lg focus:outline-none focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 text-[var(--text-primary)] placeholder-[var(--text-tertiary)] transition-all"
                   />
                 </motion.div>
@@ -232,7 +225,6 @@ export default function Contacts() {
           </motion.div>
         </div>
 
-        {/* Footer */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -241,7 +233,7 @@ export default function Contacts() {
           className="text-center pt-8 border-t border-[var(--border)]"
         >
           <p className="text-[var(--text-tertiary)]">
-            &copy; 2024 Vignesh. All rights reserved.
+            &copy; 2026 Vignesh N. All rights reserved.
           </p>
         </motion.div>
       </div>

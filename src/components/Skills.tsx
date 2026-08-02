@@ -3,13 +3,13 @@
 import { motion } from 'framer-motion';
 
 const skills = [
-  { name: 'CAD Design', level: 85 },
-  { name: 'SolidWorks', level: 80 },
-  { name: 'AutoCAD', level: 75 },
-  { name: 'Thermodynamics', level: 70 },
-  { name: 'Materials Science', level: 65 },
-  { name: 'Manufacturing', level: 70 },
-  { name: 'Project Management', level: 60 },
+  { name: 'CAD / SolidWorks', level: 78 },
+  { name: 'Lean Manufacturing', level: 82 },
+  { name: 'Automotive Diagnostics', level: 80 },
+  { name: 'Excel / Data Analysis', level: 85 },
+  { name: 'Python / Java / C', level: 68 },
+  { name: 'SAP / ASN Processes', level: 70 },
+  { name: 'Sales & Marketing', level: 72 },
   { name: 'Problem Solving', level: 90 },
 ];
 
@@ -32,7 +32,7 @@ export default function Skills() {
       y: 0,
       transition: {
         duration: 0.8,
-        ease: "easeInOut" as const,
+        ease: 'easeInOut' as const,
       },
     },
   };
@@ -43,7 +43,7 @@ export default function Skills() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" as const }}
+          transition={{ duration: 0.8, ease: 'easeInOut' as const }}
           viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-24"
         >
@@ -54,11 +54,21 @@ export default function Skills() {
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" as const }}
+            transition={{ duration: 0.8, delay: 0.2, ease: 'easeInOut' as const }}
             viewport={{ once: true }}
             className="h-1.5 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full"
           />
         </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: 'easeInOut' as const }}
+          viewport={{ once: true }}
+          className="mx-auto mb-10 max-w-2xl text-center text-lg text-[var(--text-secondary)]"
+        >
+          I enjoy working at the intersection of engineering, operations, and continuous improvement.
+        </motion.p>
 
         <motion.div
           variants={containerVariants}
@@ -72,18 +82,15 @@ export default function Skills() {
               key={skill.name}
               variants={itemVariants}
               whileHover={{ y: -8, scale: 1.02 }}
-              transition={{ ease: "easeInOut" as const, duration: 0.4 }}
+              transition={{ ease: 'easeInOut' as const, duration: 0.4 }}
               className="group relative p-8 rounded-3xl bg-[var(--bg-tertiary)] border border-[var(--border)] hover:border-neon-blue/40 flex flex-col items-center justify-center gap-6 overflow-hidden card-hover shadow-lg"
             >
-              {/* Subtle hover background gradient */}
               <div className="absolute inset-0 bg-gradient-to-br from-neon-blue/5 to-neon-purple/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
               <div className="relative w-32 h-32 flex items-center justify-center">
-                {/* Volumetric glow that fixes the SVG clipping issue */}
                 <div className="absolute inset-0 bg-neon-blue/20 rounded-full blur-2xl opacity-0 group-hover:opacity-80 transition-opacity duration-500 scale-110" />
 
                 <svg className="relative w-full h-full transform -rotate-90 overflow-visible z-10" viewBox="0 0 120 120">
-                  {/* Background track */}
                   <circle
                     cx="60"
                     cy="60"
@@ -92,7 +99,6 @@ export default function Skills() {
                     strokeWidth="4"
                     fill="none"
                   />
-                  {/* Progress ring */}
                   <motion.circle
                     cx="60"
                     cy="60"
@@ -103,7 +109,7 @@ export default function Skills() {
                     strokeLinecap="round"
                     initial={{ pathLength: 0 }}
                     whileInView={{ pathLength: skill.level / 100 }}
-                    transition={{ duration: 2, delay: 0.2 + index * 0.1, ease: "easeInOut" as const }}
+                    transition={{ duration: 2, delay: 0.2 + index * 0.1, ease: 'easeInOut' as const }}
                     viewport={{ once: true }}
                   />
                   <defs>
@@ -114,7 +120,6 @@ export default function Skills() {
                   </defs>
                 </svg>
 
-                {/* Percentage Text */}
                 <div className="absolute inset-0 flex items-center justify-center z-20">
                   <motion.span
                     initial={{ opacity: 0, scale: 0.5 }}
@@ -134,7 +139,6 @@ export default function Skills() {
                 </div>
               </div>
 
-              {/* Skill Title */}
               <h3 className="relative z-10 text-xl font-bold text-[var(--text-primary)] group-hover:text-neon-blue transition-colors duration-300 text-center tracking-tight">
                 {skill.name}
               </h3>
