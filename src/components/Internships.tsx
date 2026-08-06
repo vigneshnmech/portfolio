@@ -4,36 +4,36 @@ import { motion } from 'framer-motion';
 
 const internships = [
   {
-    company: 'TVS Mobility Private Limited',
+    company: 'TVS Personal Mobility Solution',
     position: 'Automotive Service Intern',
-    duration: 'October 2024',
-    description: 'Diagnosed and resolved critical automotive issues such as worn clutch, fluid leaks, worn suspension, timing cover debris, and brake air pockets through hands-on service work and expert collaboration.',
+    duration: 'Oct 2024',
+    description: 'Diagnosed and resolved vehicle issues such as clutch wear, fluid leaks, suspension wear, brake air pockets, and overheating using structured service procedures and expert guidance.',
     achievements: [
-      'Improved troubleshooting skills across engine overheating, car pulling, belt noise, and braking faults',
-      'Gained practical exposure to vehicle diagnostics and maintenance procedures',
-      'Built confidence in real-world service operations and teamwork',
+      'Strengthened hands-on troubleshooting for belt noise, pulling, and braking faults',
+      'Built practical exposure to vehicle diagnostics and maintenance workflows',
+      'Contributed to zero rework incidents through careful execution and teamwork',
     ],
   },
   {
     company: 'Toyota Kirloskar Motor',
     position: 'HDM Weld P1 Intern',
-    duration: 'December 2025 - March 2026',
-    description: 'Worked in a manufacturing environment focused on personnel supervision, lean tools, safety protocols, and process efficiency in the weld line.',
+    duration: 'Dec 2025 - Mar 2026',
+    description: 'Worked in a manufacturing environment focused on lean tools, safety culture, and process efficiency in the weld line.',
     achievements: [
-      'Applied JIT, Andon, Kanban, Kiken Yochi, and Kaizen principles',
-      'Tracked cost KPIs and learned bottleneck analysis, Gemba, and Jidoka',
-      'Used takt time, cycle time, and changeover time metrics to improve performance',
+      'Applied JIT, Gemba, Andon, Kanban, Kaizen, and Kiken Yochi principles',
+      'Analyzed takt time, cycle time, bottlenecks, and cost KPIs for improvement',
+      'Gained real-world exposure to continuous improvement and operational discipline',
     ],
   },
   {
-    company: 'Tata Motors',
+    company: 'Wheels India',
     position: 'Industrial Exposure Intern',
-    duration: 'April 2024',
-    description: 'Built exposure to industrial practices and manufacturing discipline through a short but focused internship experience.',
+    duration: '2024',
+    description: 'Built exposure to industrial operations and quality-focused manufacturing practices in a large-scale environment.',
     achievements: [
-      'Observed operations and engineering workflows in a large-scale automotive environment',
-      'Strengthened understanding of industrial systems and team-based execution',
-      'Connected academic learning with practical shop-floor processes',
+      'Observed operational workflows and manufacturing discipline in practice',
+      'Strengthened understanding of process control, efficiency, and teamwork',
+      'Connected academic learning with real shop-floor execution',
     ],
   },
 ];

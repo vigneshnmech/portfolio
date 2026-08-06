@@ -60,8 +60,8 @@ export default function Profile() {
             <Image src="/vignesh.jpeg" alt="Vignesh" width={40} height={40} className="h-full w-full object-cover" priority />
           </div>
           <div className="text-left">
-            <p className="text-sm font-semibold text-white">Mechanical Engineer • 4th Year</p>
-            <p className="text-xs text-[var(--text-secondary)]">Automotive • Manufacturing • Process Improvement</p>
+            <p className="text-sm font-semibold text-white">Mechanical Engineer • Final Year</p>
+            <p className="text-xs text-[var(--text-secondary)]">Lean Systems • Quality • Cost Analysis</p>
           </div>
         </motion.div>
 
@@ -101,7 +101,7 @@ export default function Profile() {
               backgroundClip: 'text',
             }}
           >
-            Mechanical Engineering Undergraduate
+            Mechanical Engineering Student
           </motion.p>
         </motion.div>
 
@@ -111,7 +111,7 @@ export default function Profile() {
           transition={{ duration: 1, delay: 0.8, ease: 'easeInOut' as const }}
           className="text-base md:text-xl text-[var(--text-secondary)] mb-8 max-w-3xl mx-auto leading-relaxed font-light"
         >
-          Fourth-year student at Bannari Amman Institute of Technology with interests in automotive service, lean manufacturing, and practical engineering solutions.
+          Final-year student at Bannari Amman Institute of Technology with strong interests in lean manufacturing, quality management, cost analysis, and automotive operations.
         </motion.p>
 
         <motion.div
@@ -122,8 +122,8 @@ export default function Profile() {
         >
           {[
             { label: 'CGPA', value: '7.26' },
-            { label: 'Internships', value: '4+' },
-            { label: 'Focus', value: 'Lean + Auto' },
+            { label: 'Internships', value: '3+' },
+            { label: 'Focus', value: 'Lean + Cost' },
           ].map((stat) => (
             <div key={stat.label} className="rounded-2xl border border-white/15 bg-white/10 px-5 py-4 backdrop-blur-sm text-center">
               <p className="text-2xl font-semibold text-white">{stat.value}</p>

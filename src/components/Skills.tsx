@@ -3,13 +3,13 @@
 import { motion } from 'framer-motion';
 
 const skills = [
-  { name: 'CAD / SolidWorks', level: 78 },
-  { name: 'Lean Manufacturing', level: 82 },
-  { name: 'Automotive Diagnostics', level: 80 },
-  { name: 'Excel / Data Analysis', level: 85 },
-  { name: 'Python / Java / C', level: 68 },
-  { name: 'SAP / ASN Processes', level: 70 },
-  { name: 'Sales & Marketing', level: 72 },
+  { name: 'Lean Manufacturing', level: 88 },
+  { name: 'Quality Tools', level: 86 },
+  { name: 'Cost Analysis & Breakdown', level: 82 },
+  { name: 'ANSYS / SolidWorks', level: 80 },
+  { name: 'SAP / Excel / Power BI', level: 78 },
+  { name: 'Digital Marketing', level: 76 },
+  { name: 'Sales & Sponsorship', level: 74 },
   { name: 'Problem Solving', level: 90 },
 ];
 
@@ -67,7 +67,7 @@ export default function Skills() {
           viewport={{ once: true }}
           className="mx-auto mb-10 max-w-2xl text-center text-lg text-[var(--text-secondary)]"
         >
-          I enjoy working at the intersection of engineering, operations, and continuous improvement.
+          I bring together engineering fundamentals, process improvement, and business-focused decision making.
         </motion.p>
 
         <motion.div

@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
   return (
@@ -43,7 +42,6 @@ export default function Header() {
               );
             })}
           </div>
-          <ThemeToggle />
         </div>
       </nav>
     </motion.header>

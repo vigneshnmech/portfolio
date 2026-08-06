@@ -3,10 +3,10 @@
 import { motion } from 'framer-motion';
 
 const aboutLines = [
-  'Fourth-year Mechanical Engineering student at Bannari Amman Institute of Technology',
-  'Focused on automotive systems, lean manufacturing, and industrial problem-solving',
-  'Bridging technical design with operations, procurement, and business impact',
-  'Eager to build practical solutions that improve efficiency and performance',
+  'Final-year Mechanical Engineering student at Bannari Amman Institute of Technology',
+  'Specialized in lean manufacturing, quality management, and cost analysis',
+  'Experienced in JIT, VSM, FMEA, 8D, and 7 QC tools for process improvement',
+  'Bridging engineering, operations, procurement, sales, and data-driven decision making',
 ];
 
 export default function About() {
@@ -84,7 +84,7 @@ export default function About() {
           >
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-neon-blue to-neon-purple opacity-50" />
             <p className="text-base md:text-xl text-[var(--text-secondary)] leading-relaxed font-light">
-              I combine strong technical foundations with hands-on exposure to automotive service, manufacturing operations, and process improvement. My goal is to connect engineering design with real-world business value through practical, measurable impact.
+              I combine strong technical fundamentals with hands-on exposure to automotive service, manufacturing systems, and process improvement. My goal is to connect engineering design with measurable business value through practical, data-backed decisions.
             </p>
           </motion.div>
 
@@ -97,9 +97,9 @@ export default function About() {
           >
             {[
               { title: 'Education', value: 'B.E. Mechanical Engineering, BAIT' },
-              { title: 'Strength', value: 'Problem-solving with real-world execution' },
-              { title: 'Experience', value: 'Automotive service + manufacturing internship exposure' },
-              { title: 'Approach', value: 'Focused on efficiency, lean thinking, and measurable improvement' },
+              { title: 'Strength', value: 'Lean thinking with strong quality and cost discipline' },
+              { title: 'Experience', value: 'Exposure across Toyota, TVS, and Wheels India' },
+              { title: 'Approach', value: 'Focused on efficiency, measurable impact, and practical execution' },
             ].map((item) => (
               <div key={item.title} className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)]/70 p-5 shadow-sm">
                 <p className="text-sm uppercase tracking-[0.2em] text-neon-blue">{item.title}</p>
